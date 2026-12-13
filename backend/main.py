@@ -6,14 +6,15 @@ from typing import List
 import pandas as pd
 
 from backend.services.business_analytics import analyse_business
+from backend.services.anomaly_detection import detect_anomalies
+
 
 app = FastAPI(
     title="VyaparaIQ",
     description="AI-Powered Business Growth and Intelligence Platform",
-    version="1.0.0"
+    version="1.1.0"
 )
 
-# Allow communication with the frontend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -59,12 +60,28 @@ def analyse(request: AnalysisRequest):
         ]
 
         df = pd.DataFrame(records)
+
+        # Existing financial analytics
         result = analyse_business(df)
+
+        # New ML anomaly detection
+        try:
+            ml_result = detect_anomalies(df)
+        except Exception as ml_error:
+            ml_result = {
+                "available": False,
+                "message": (
+                    "ML anomaly detection could not run: "
+                    + str(ml_error)
+                ),
+                "anomalies": []
+            }
 
         return {
             "success": True,
             "message": "Business analysis completed successfully",
-            "analysis": result
+            "analysis": result,
+            "ml_analysis": ml_result
         }
 
     except ValueError as error:
