@@ -1125,3 +1125,520 @@ footer > span {
     }
 
 }
+
+/* ==========================================
+   VYAPARAIQ - SMART BUSINESS INTELLIGENCE
+   Business Problem Detector & Recommendations
+========================================== */
+
+.business-intelligence {
+    margin-top: 24px;
+    padding: 24px;
+    background: linear-gradient(145deg, #142239, #101c30);
+    border: 1px solid rgba(113, 151, 220, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.16);
+}
+
+.business-intelligence > p {
+    color: #aabbd4;
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 16px 0;
+}
+
+.business-alert-list {
+    display: grid;
+    gap: 13px;
+    margin-top: 18px;
+}
+
+.business-alert {
+    position: relative;
+    padding: 19px;
+    border: 1px solid var(--border);
+    border-left: 4px solid #528bff;
+    border-radius: 9px;
+    background: rgba(8, 16, 30, 0.55);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.business-alert:hover {
+    transform: translateY(-2px);
+    border-color: rgba(130, 170, 255, 0.35);
+}
+
+.business-alert.alert-high {
+    border-left-color: #ff686f;
+    background: linear-gradient(
+        110deg,
+        rgba(255, 88, 102, 0.09),
+        rgba(8, 16, 30, 0.55)
+    );
+}
+
+.business-alert.alert-medium {
+    border-left-color: #ffb454;
+    background: linear-gradient(
+        110deg,
+        rgba(255, 180, 84, 0.08),
+        rgba(8, 16, 30, 0.55)
+    );
+}
+
+.business-alert.alert-info {
+    border-left-color: #65a7ff;
+}
+
+.business-alert.alert-good {
+    border-left-color: #36d9a0;
+    background: linear-gradient(
+        110deg,
+        rgba(54, 217, 160, 0.08),
+        rgba(8, 16, 30, 0.55)
+    );
+}
+
+.business-alert-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.alert-indicator {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #ff858b;
+    background: rgba(255, 104, 111, 0.13);
+}
+
+.alert-medium .alert-indicator {
+    color: #ffc477;
+    background: rgba(255, 180, 84, 0.13);
+}
+
+.alert-info .alert-indicator {
+    color: #82b8ff;
+    background: rgba(82, 139, 255, 0.13);
+}
+
+.alert-good .alert-indicator {
+    color: #54e0ac;
+    background: rgba(54, 217, 160, 0.13);
+}
+
+.business-alert-heading > div {
+    min-width: 0;
+}
+
+.business-alert-heading small {
+    display: block;
+    margin-bottom: 5px;
+    color: #91a6c5;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.business-alert h4 {
+    color: #edf3ff;
+    font: 600 15px 'Space Grotesk', sans-serif;
+    line-height: 1.5;
+}
+
+.business-alert > p {
+    color: #b4c2d8;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.alert-evidence {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.035);
+    color: #a9bad4;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.alert-action {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.alert-action strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #8eb3ff;
+    font-size: 11px;
+}
+
+.alert-action p {
+    color: #c0cde0;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* RECOMMENDED ACTIONS */
+
+.recommendation-panel {
+    margin-top: 17px;
+    padding: 20px;
+    border: 1px solid rgba(130, 160, 220, 0.17);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #15243b, #111d30);
+}
+
+.recommendation-panel > small {
+    color: #82aaff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.recommendation-panel h4 {
+    margin-top: 8px;
+    color: #f0f4ff;
+    font: 600 16px 'Space Grotesk', sans-serif;
+}
+
+.recommendation-list {
+    display: grid;
+    gap: 11px;
+    margin-top: 17px;
+    padding: 0;
+    list-style: none;
+    counter-reset: recommendations;
+}
+
+.recommendation-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    border-radius: 7px;
+    background: rgba(7, 14, 26, 0.4);
+    color: #c3d0e3;
+    font-size: 11px;
+    line-height: 1.8;
+    counter-increment: recommendations;
+}
+
+.recommendation-item::before {
+    content: counter(recommendations);
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(82, 139, 255, 0.15);
+    color: #91b5ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* TRANSPARENCY DISCLAIMER */
+
+.analysis-disclaimer {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border: 1px solid rgba(130, 160, 220, 0.12);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.025);
+    color: #8294b0;
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE BUSINESS INTELLIGENCE */
+
+@media (max-width: 700px) {
+    .business-intelligence {
+        padding: 16px;
+    }
+
+    .business-alert {
+        padding: 15px;
+    }
+
+    .business-alert h4 {
+        font-size: 14px;
+    }
+
+    .recommendation-panel {
+        padding: 15px;
+    }
+
+    .recommendation-item {
+        font-size: 11px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .business-alert {
+        transition: none;
+    }
+
+    .business-alert:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   VYAPARAIQ - SMART BUSINESS ACTION PLAN
+========================================== */
+
+.action-plan-progress {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 8px;
+    background: rgba(82, 139, 255, 0.07);
+    border: 1px solid rgba(82, 139, 255, 0.15);
+}
+
+.action-plan-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    color: #aebed6;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.action-plan-progress-heading strong {
+    color: #8eb3ff;
+}
+
+.action-plan-progress-track {
+    height: 8px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #26344c;
+}
+
+.action-plan-progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #397fff, #9b79ff);
+    transition: width 0.3s ease;
+}
+
+.action-plan-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.action-plan-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(7, 14, 26, 0.4);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.action-plan-item:hover {
+    background: rgba(82, 139, 255, 0.08);
+    border-color: rgba(82, 139, 255, 0.25);
+}
+
+.action-plan-checkbox {
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    flex-shrink: 0;
+    accent-color: #528bff;
+    cursor: pointer;
+}
+
+.action-plan-number {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: rgba(82, 139, 255, 0.15);
+    color: #91b5ff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.action-plan-text {
+    color: #c3d0e3;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.action-plan-item.completed {
+    border-color: rgba(54, 217, 160, 0.2);
+    background: rgba(54, 217, 160, 0.055);
+}
+
+.action-plan-item.completed .action-plan-text {
+    color: #8294a8;
+    text-decoration: line-through;
+}
+
+.action-plan-item.completed .action-plan-number {
+    background: rgba(54, 217, 160, 0.15);
+    color: #54e0ac;
+}
+
+@media (max-width: 700px) {
+    .action-plan-progress-heading {
+        font-size: 10px;
+    }
+
+    .action-plan-item {
+        padding: 12px;
+    }
+}
+
+/* ==========================================
+   VYAPARAIQ - BUSINESS HEALTH SCORE
+========================================== */
+
+.business-health-card {
+    margin-bottom: 22px;
+}
+
+.health-score-layout {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin: 28px 0;
+    flex-wrap: wrap;
+}
+
+.health-score-circle {
+    width: 145px;
+    height: 145px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+        conic-gradient(
+            var(--health-color) calc(var(--health-score) * 1%),
+            #26344c 0
+        );
+    position: relative;
+}
+
+.health-score-circle::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    background: #101a2c;
+    border-radius: 50%;
+}
+
+.health-score-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.health-score-inner strong {
+    font-size: 38px;
+    color: #f4f7ff;
+    font-family: "Space Grotesk", sans-serif;
+}
+
+.health-score-inner span {
+    font-size: 9px;
+    color: #98a6bd;
+    letter-spacing: 1px;
+}
+
+.health-score-details {
+    flex: 1;
+    min-width: 180px;
+}
+
+.health-status {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.health-score-details h4 {
+    color: #f4f7ff;
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.health-score-details p {
+    color: #98a6bd;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.health-score-breakdown {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.health-score-breakdown div {
+    background: rgba(7, 14, 26, .55);
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 9px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.health-score-breakdown span {
+    color: #98a6bd;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.health-score-breakdown strong {
+    color: #91b5ff;
+    font-size: 15px;
+}
+
+@media(max-width: 700px) {
+    .health-score-layout {
+        gap: 18px;
+    }
+
+    .health-score-circle {
+        width: 115px;
+        height: 115px;
+    }
+
+    .health-score-inner strong {
+        font-size: 30px;
+    }
+
+    .health-score-breakdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
