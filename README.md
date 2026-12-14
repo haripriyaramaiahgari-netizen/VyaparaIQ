@@ -186,11 +186,10 @@ Deployment URLs will be added after deployment is completed.
 - Additional business decision-support features.
 
 ## Author
+**R. Haripriya**
 
-**VyaparaIQ — AI-Powered Business Growth and Intelligence Platform**
+B.Tech – Computer Science and Engineering (Artificial Intelligence and Machine Learning)
 
-Developed as a business analytics and machine learning project.
+Creator and Developer of VyaparaIQ – AI-Powered Business Growth and Intelligence Platform.
 
----
-
-*Built with Python, FastAPI, JavaScript, and Machine Learning.*
+Built with Python, FastAPI, JavaScript, and Machine Learning. 
