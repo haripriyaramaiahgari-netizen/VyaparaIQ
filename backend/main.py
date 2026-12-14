@@ -9,13 +9,21 @@ from backend.services.business_analytics import analyse_business
 from backend.services.anomaly_detection import detect_anomalies
 
 
+# ==========================================
+# VYAPARAIQ - FASTAPI CONFIGURATION
+# ==========================================
+
 app = FastAPI(
     title="VyaparaIQ",
     description="AI-Powered Business Growth and Intelligence Platform",
     version="1.1.0"
 )
 
+
+# ==========================================
 # CORS CONFIGURATION
+# ==========================================
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -29,6 +37,10 @@ app.add_middleware(
 )
 
 
+# ==========================================
+# REQUEST MODELS
+# ==========================================
+
 class SalesRecord(BaseModel):
     date: str
     revenue: float
@@ -39,6 +51,10 @@ class AnalysisRequest(BaseModel):
     records: List[SalesRecord]
 
 
+# ==========================================
+# HOME ROUTE
+# ==========================================
+
 @app.get("/")
 def home():
     return {
@@ -48,14 +64,26 @@ def home():
     }
 
 
+# ==========================================
+# HEALTH CHECK ROUTE
+# ==========================================
+
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy"
+    }
 
+
+# ==========================================
+# BUSINESS ANALYSIS API
+# ==========================================
 
 @app.post("/api/analyse")
 def analyse(request: AnalysisRequest):
+
     try:
+        # Convert request records into a DataFrame
         records = [
             record.model_dump()
             for record in request.records
@@ -63,10 +91,13 @@ def analyse(request: AnalysisRequest):
 
         df = pd.DataFrame(records)
 
+        # Run existing business analytics
         result = analyse_business(df)
 
+        # Run ML anomaly detection
         try:
             ml_result = detect_anomalies(df)
+
         except Exception as ml_error:
             ml_result = {
                 "available": False,
@@ -77,6 +108,7 @@ def analyse(request: AnalysisRequest):
                 "anomalies": []
             }
 
+        # Return complete analysis
         return {
             "success": True,
             "message": "Business analysis completed successfully",
