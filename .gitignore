@@ -1,6 +1,25 @@
+# Python virtual environment
 .venv/
+venv/
+
+# Python cache
 __pycache__/
 *.pyc
+*.pyo
+
+# Environment variables
 .env
-.DS_Store
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Node dependencies
 node_modules/
+
+# Editor and operating system
+.vscode/
+.DS_Store
+Thumbs.db
+# Keep datasets private until verified
+datasets/

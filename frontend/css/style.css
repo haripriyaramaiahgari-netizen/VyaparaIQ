@@ -1646,6 +1646,12 @@ footer > span {
    VYAPARAIQ - PRINT / SAVE AS PDF
 ===================================== */
 
+
+
+/* ==========================================
+   VYAPARAIQ - PRINT / SAVE AS PDF
+========================================== */
+
 @media print {
 
     @page {
@@ -1653,65 +1659,153 @@ footer > span {
         margin: 12mm;
     }
 
+    html,
     body {
-        background: #ffffff !important;
-        color: #111827 !important;
-    }
-
-    body * {
-        visibility: hidden !important;
-    }
-
-    #analysisResults,
-    #analysisResults * {
-        visibility: visible !important;
-    }
-
-    #analysisResults {
-        position: absolute !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        background: #ffffff !important;
-        color: #111827 !important;
-        padding: 0 !important;
+        width: auto !important;
+        height: auto !important;
+        min-height: 0 !important;
         margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        font-family: Arial, sans-serif !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
     }
 
-    #printReportButton {
+    /* Hide the website and show only the report */
+    body > *:not(#vyaparaiq-print-root) {
         display: none !important;
     }
 
-    #analysisResults .chart-card,
-    #analysisResults .metric-card,
-    #analysisResults .business-alert,
-    #analysisResults .business-health-card {
+    #vyaparaiq-print-root {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        box-shadow: none !important;
+    }
+
+    #vyaparaiq-print-root,
+    #vyaparaiq-print-root * {
+        box-sizing: border-box !important;
+        color: #111827 !important;
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+
+    /* Hide buttons */
+    #vyaparaiq-print-root button {
+        display: none !important;
+    }
+
+    /* Headings */
+    #vyaparaiq-print-root h2,
+    #vyaparaiq-print-root h3,
+    #vyaparaiq-print-root h4 {
+        color: #111827 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+    }
+
+    /* Cards */
+    #vyaparaiq-print-root .metric-card,
+    #vyaparaiq-print-root .chart-card,
+    #vyaparaiq-print-root .business-alert,
+    #vyaparaiq-print-root .recommendation-panel,
+    #vyaparaiq-print-root .health-score-breakdown > div {
         background: #ffffff !important;
         color: #111827 !important;
         border: 1px solid #d1d5db !important;
-        box-shadow: none !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
         break-inside: avoid;
+        page-break-inside: avoid;
     }
 
-    #analysisResults h3,
-    #analysisResults h4,
-    #analysisResults strong,
-    #analysisResults p,
-    #analysisResults span,
-    #analysisResults small {
-        color: #111827 !important;
+    #vyaparaiq-print-root .metric-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
     }
 
-    #analysisResults .analysis-disclaimer {
-        color: #444444 !important;
+    #vyaparaiq-print-root .metric-card {
+        padding: 12px !important;
     }
 
-    #analysisResults .dynamic-chart {
+    /* Health score */
+    #vyaparaiq-print-root .health-score-layout {
+        display: flex !important;
+        flex-wrap: wrap !important;
+    }
+
+    #vyaparaiq-print-root .health-score-breakdown {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+
+    /* Dynamic chart */
+    #vyaparaiq-print-root .dynamic-chart {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        height: auto !important;
+        min-height: 180px !important;
+        overflow: visible !important;
         break-inside: avoid;
+        page-break-inside: avoid;
     }
 
-    #analysisResults .action-plan-item {
-        break-inside: avoid;
+    #vyaparaiq-print-root .dynamic-chart-column {
+        flex-shrink: 1 !important;
+        min-width: 0 !important;
+    }
+
+    #vyaparaiq-print-root .dynamic-bar {
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
+
+    /* Monthly results */
+    #vyaparaiq-print-root .monthly-row {
+        display: flex !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        border-bottom: 1px solid #d1d5db !important;
+        padding: 9px 0 !important;
+        font-size: 9px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Disclaimer */
+    #vyaparaiq-print-root .analysis-disclaimer {
+        background: #f3f4f6 !important;
+        color: #374151 !important;
+        border: 1px solid #d1d5db !important;
+    }
+
+    /* Action plan checkboxes */
+    #vyaparaiq-print-root .action-plan-checkbox {
+        display: inline-block !important;
+        appearance: auto !important;
+        -webkit-appearance: checkbox !important;
+    }
+
+    /* Allow long sections to flow naturally */
+    #vyaparaiq-print-root .business-intelligence,
+    #vyaparaiq-print-root .monthly-results {
+        overflow: visible !important;
+        break-inside: auto !important;
+        page-break-inside: auto !important;
     }
 }

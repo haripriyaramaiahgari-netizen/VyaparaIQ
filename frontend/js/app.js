@@ -379,8 +379,6 @@ function calculateBusinessHealthScore(data, monthly) {
             ? (netProfit / revenue) * 100
             : 0;
 
-    // VALIDATE AND SORT MONTHLY DATA
-
     const months = Array.isArray(monthly)
         ? monthly
             .filter(item =>
@@ -398,8 +396,6 @@ function calculateBusinessHealthScore(data, monthly) {
             }))
             .sort((a, b) => a.month.localeCompare(b.month))
         : [];
-
-    // INSUFFICIENT DATA
 
     if (revenue <= 0 || months.length === 0) {
         return {
@@ -428,7 +424,6 @@ function calculateBusinessHealthScore(data, monthly) {
     else if (margin >= 10) profitabilityScore = 24;
     else if (margin >= 5) profitabilityScore = 18;
     else if (margin > 0) profitabilityScore = 12;
-    else if (margin === 0) profitabilityScore = 0;
 
     // 2. LATEST MONTH PERFORMANCE — 20 POINTS
 
@@ -448,8 +443,6 @@ function calculateBusinessHealthScore(data, monthly) {
         else if (latestMargin >= 10) latestProfitabilityScore = 17;
         else if (latestMargin >= 5) latestProfitabilityScore = 14;
         else latestProfitabilityScore = 10;
-    } else if (latestProfit === 0) {
-        latestProfitabilityScore = 0;
     }
 
     // 3. REVENUE STABILITY — 20 POINTS
@@ -581,10 +574,7 @@ function calculateBusinessHealthScore(data, monthly) {
         confidence = "Very low";
     }
 
-    // FINAL SCORE
-    // The displayed score is the exact sum of all five categories.
-    // Data confidence is displayed separately and does not multiply
-    // or reduce the score.
+    // FINAL SCORE: EXACT SUM OF THE FIVE CATEGORIES
 
     const rawScore =
         profitabilityScore +
@@ -651,9 +641,11 @@ function detectBusinessProblems(data, monthly) {
     const totalProfit = Number(data.net_profit) || 0;
     const margin = Number(data.profit_margin_percent) || 0;
 
-    const sortedMonthly = [...monthly].sort((a, b) =>
-        String(a.month || "").localeCompare(String(b.month || ""))
-    );
+    const sortedMonthly = Array.isArray(monthly)
+        ? [...monthly].sort((a, b) =>
+            String(a.month || "").localeCompare(String(b.month || ""))
+        )
+        : [];
 
     const latest = sortedMonthly[sortedMonthly.length - 1];
     const previous = sortedMonthly[sortedMonthly.length - 2];
@@ -882,8 +874,6 @@ function renderBusinessInsights(data, monthly) {
     return `
         <section class="business-intelligence">
 
-            <!-- BUSINESS HEALTH SCORE -->
-
             <div class="chart-card business-health-card">
 
                 <div class="chart-heading">
@@ -987,8 +977,6 @@ function renderBusinessInsights(data, monthly) {
 
             </div>
 
-            <!-- BUSINESS PROBLEM DETECTOR -->
-
             <div class="chart-card">
 
                 <div class="chart-heading">
@@ -1010,8 +998,6 @@ function renderBusinessInsights(data, monthly) {
                 </div>
 
             </div>
-
-            <!-- SMART BUSINESS ACTION PLAN -->
 
             <div class="chart-card recommendation-panel">
 
@@ -1158,110 +1144,70 @@ function setupPrintReport(container) {
     if (!printButton) return;
 
     printButton.addEventListener("click", () => {
-        window.print();
+
+        // Remove any previous temporary print report
+        const oldPrintRoot = document.getElementById(
+            "vyaparaiq-print-root"
+        );
+
+        if (oldPrintRoot) {
+            oldPrintRoot.remove();
+        }
+
+        // Create a separate report directly inside body
+        const printRoot = document.createElement("div");
+
+        printRoot.id = "vyaparaiq-print-root";
+        printRoot.innerHTML = container.innerHTML;
+
+        // Remove the print button from the copied report
+        const copiedPrintButton = printRoot.querySelector(
+            "#printReportButton"
+        );
+
+        if (copiedPrintButton) {
+            copiedPrintButton.remove();
+        }
+
+        // Preserve completed action-plan checkboxes
+        const originalCheckboxes = container.querySelectorAll(
+            "input[type='checkbox']"
+        );
+
+        const copiedCheckboxes = printRoot.querySelectorAll(
+            "input[type='checkbox']"
+        );
+
+        originalCheckboxes.forEach((checkbox, index) => {
+            if (copiedCheckboxes[index]) {
+                copiedCheckboxes[index].checked = checkbox.checked;
+            }
+        });
+
+        // Add the report directly to the page
+        document.body.appendChild(printRoot);
+
+        // Clean up the temporary report after printing
+        const cleanup = () => {
+            const node = document.getElementById(
+                "vyaparaiq-print-root"
+            );
+
+            if (node) {
+                node.remove();
+            }
+
+            window.removeEventListener("afterprint", cleanup);
+        };
+
+        window.addEventListener("afterprint", cleanup);
+
+        // Allow the browser to render before opening print preview
+        requestAnimationFrame(() => {
+            window.print();
+        });
     });
 }
-
-
-// ==========================================
-// PRINT STYLES
-// ==========================================
-
-function addPrintStyles() {
-    if (document.getElementById("vyaparaiqPrintStyles")) return;
-
-    const style = document.createElement("style");
-
-    style.id = "vyaparaiqPrintStyles";
-
-    style.textContent = `
-        @media print {
-
-            @page {
-                size: A4;
-                margin: 12mm;
-            }
-
-            body {
-                background: #ffffff !important;
-                color: #111827 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            body * {
-                visibility: hidden !important;
-            }
-
-            #analysisResults,
-            #analysisResults * {
-                visibility: visible !important;
-            }
-
-            #analysisResults {
-                position: absolute !important;
-                left: 0 !important;
-                top: 0 !important;
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                background: #ffffff !important;
-                color: #111827 !important;
-            }
-
-            #analysisResults .print-report-button {
-                display: none !important;
-            }
-
-            #analysisResults .chart-card,
-            #analysisResults .metric-card,
-            #analysisResults .business-alert,
-            #analysisResults .health-score-breakdown > div {
-                break-inside: avoid;
-                page-break-inside: avoid;
-                box-shadow: none !important;
-            }
-
-            #analysisResults .chart-card,
-            #analysisResults .metric-card {
-                background: #ffffff !important;
-                color: #111827 !important;
-                border: 1px solid #d1d5db !important;
-            }
-
-            #analysisResults h3,
-            #analysisResults h4,
-            #analysisResults strong,
-            #analysisResults p,
-            #analysisResults span,
-            #analysisResults small {
-                color: #111827 !important;
-            }
-
-            #analysisResults .analysis-disclaimer {
-                color: #374151 !important;
-            }
-
-            #analysisResults .dynamic-chart {
-                break-inside: avoid;
-            }
-
-            #analysisResults .monthly-row {
-                color: #111827 !important;
-                border-bottom: 1px solid #d1d5db !important;
-            }
-
-            #analysisResults .action-plan-checkbox {
-                appearance: auto !important;
-            }
-        }
-    `;
-
-    document.head.appendChild(style);
-}
-
-addPrintStyles();
 
 
 // ==========================================
@@ -1400,8 +1346,21 @@ function displayAnalysisResults(data) {
 
     if (!results) return;
 
+    // SAFELY READ MONTHLY DATA
+
     const monthly = Array.isArray(data.monthly_performance)
         ? data.monthly_performance
+            .filter(item => item && item.month !== undefined)
+            .map(item => ({
+                month: String(item.month),
+                revenue: Number(item.revenue) || 0,
+                expenses: Number(item.expenses) || 0,
+                profit: Number.isFinite(Number(item.profit))
+                    ? Number(item.profit)
+                    : (Number(item.revenue) || 0) -
+                      (Number(item.expenses) || 0)
+            }))
+            .sort((a, b) => a.month.localeCompare(b.month))
         : [];
 
     // MONTHLY REVENUE GROWTH
@@ -1413,8 +1372,8 @@ function displayAnalysisResults(data) {
 
     if (latestMonth && previousMonth) {
         revenueGrowth = percentageChange(
-            Number(latestMonth.revenue) || 0,
-            Number(previousMonth.revenue) || 0
+            latestMonth.revenue,
+            previousMonth.revenue
         );
     }
 
@@ -1426,7 +1385,7 @@ function displayAnalysisResults(data) {
 
     const bestMonth = monthly.length
         ? monthly.reduce((best, item) =>
-            Number(item.profit) > Number(best.profit) ? item : best
+            item.profit > best.profit ? item : best
         )
         : null;
 
@@ -1439,19 +1398,23 @@ function displayAnalysisResults(data) {
     const maxValue = Math.max(
         1,
         ...monthly.flatMap(item => [
-            Number(item.revenue) || 0,
-            Number(item.expenses) || 0
+            item.revenue,
+            item.expenses
         ])
     );
 
     // REVENUE AND EXPENSE BARS
 
     const chartBars = monthly.map(item => {
-        const revenue = Number(item.revenue) || 0;
-        const expenses = Number(item.expenses) || 0;
+        const revenueHeight = Math.max(
+            2,
+            (item.revenue / maxValue) * 100
+        );
 
-        const revenueHeight = Math.max(2, (revenue / maxValue) * 100);
-        const expenseHeight = Math.max(2, (expenses / maxValue) * 100);
+        const expenseHeight = Math.max(
+            2,
+            (item.expenses / maxValue) * 100
+        );
 
         return `
             <div class="dynamic-chart-column">
@@ -1460,13 +1423,13 @@ function displayAnalysisResults(data) {
                     <div
                         class="dynamic-bar revenue-bar"
                         style="height:${revenueHeight}%"
-                        title="Revenue: ${currency(revenue)}">
+                        title="Revenue: ${currency(item.revenue)}">
                     </div>
 
                     <div
                         class="dynamic-bar expense-bar"
                         style="height:${expenseHeight}%"
-                        title="Expenses: ${currency(expenses)}">
+                        title="Expenses: ${currency(item.expenses)}">
                     </div>
                 </div>
 
@@ -1623,6 +1586,8 @@ function displayAnalysisResults(data) {
 
         </div>
     `;
+
+    // ENABLE INTERACTIVE FEATURES
 
     setupActionPlan(results);
     setupPrintReport(results);
