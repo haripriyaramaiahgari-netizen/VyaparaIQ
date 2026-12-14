@@ -15,11 +15,13 @@ app = FastAPI(
     version="1.1.0"
 )
 
+# CORS CONFIGURATION
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "https://vyaparaiq-frontend.onrender.com"
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -61,10 +63,8 @@ def analyse(request: AnalysisRequest):
 
         df = pd.DataFrame(records)
 
-        # Existing financial analytics
         result = analyse_business(df)
 
-        # New ML anomaly detection
         try:
             ml_result = detect_anomalies(df)
         except Exception as ml_error:
