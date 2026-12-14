@@ -7,6 +7,14 @@ VyaparaIQ is a business analytics and intelligence platform designed to help bus
 
 It analyses business revenue and expenses, calculates profitability, identifies business performance trends, and provides intelligent insights to support better decision-making.
 
+## Live Demo
+
+🚀 **Deployed Website:** https://vyaparaiq-frontend.onrender.com/
+
+**Backend API:** https://vyaparaiq.onrender.com/
+
+**API Health Check:** https://vyaparaiq.onrender.com/health
+
 ## Key Features
 
 - **Business Analytics:** Analyse revenue, expenses, net profit, and profit margin.
@@ -169,13 +177,14 @@ When insufficient data is available, the API returns an appropriate availability
 
 ## Deployment
 
-The project is intended to use separate hosting for the frontend and backend while providing users with one connected website experience.
+VyaparaIQ is deployed using separate frontend and backend hosting.
 
-- **Frontend:** Public website hosting.
-- **Backend:** FastAPI hosting.
+- **Live Frontend:** https://vyaparaiq-frontend.onrender.com/
+- **Backend API:** https://vyaparaiq.onrender.com/
+- **API Health Check:** https://vyaparaiq.onrender.com/health
 - **Source Code:** GitHub repository.
 
-Deployment URLs will be added after deployment is completed.
+The frontend communicates with the deployed FastAPI backend to process uploaded business data and display analytics.
 
 ## Future Enhancements
 
@@ -186,10 +195,11 @@ Deployment URLs will be added after deployment is completed.
 - Additional business decision-support features.
 
 ## Author
+
 **R. Haripriya**
 
 B.Tech – Computer Science and Engineering (Artificial Intelligence and Machine Learning)
 
 Creator and Developer of VyaparaIQ – AI-Powered Business Growth and Intelligence Platform.
 
-Built with Python, FastAPI, JavaScript, and Machine Learning. 
+Built with Python, FastAPI, JavaScript, and Machine Learning.
